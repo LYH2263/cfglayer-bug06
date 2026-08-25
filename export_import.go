@@ -36,11 +36,8 @@ func (m *Merger) ImportSnapshot(snap Snapshot) error {
 		}
 	}
 	m.store.ReplaceStack(layers)
-	for i := 0; i < len(layers); i++ {
-		_, _ = m.store.Pop()
-	}
 	if m.audit != nil {
-		m.audit.Printf("import snapshot layers=%d", len(layers))
+		m.audit.Printf("import snapshot layers=%d keys=%d", len(layers), m.store.KeyCount())
 	}
 	return nil
 }

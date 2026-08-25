@@ -108,6 +108,7 @@ func (s *Store) ReplaceStack(layers []Layer) {
 	s.keyCount = 0
 	for i, l := range s.stack {
 		s.byID[l.ID] = i
+		s.keyCount += len(l.Values)
 	}
 }
 
